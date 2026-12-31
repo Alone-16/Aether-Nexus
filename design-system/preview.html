@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aether Nexus — Design System Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/themes.css" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        padding: 40px 24px 80px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          radial-gradient(ellipse 68% 48% at 50% -10%, var(--backdrop-glow-primary), transparent 72%),
+          linear-gradient(to right, var(--backdrop-grid-color) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--backdrop-grid-color) 1px, transparent 1px);
+        background-size: 100% 100%, 48px 48px, 48px 48px;
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+      h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; margin: 0; }
+      .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+      .themes { display: flex; flex-wrap: wrap; gap: 8px; }
+      .theme-btn {
+        height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-strong);
+        background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 500;
+        cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      }
+      .theme-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+      .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 18px; }
+      .elevated { background: var(--surface-elevated); border: 1px solid var(--border-strong); border-radius: var(--card-radius); padding: 18px; }
+      .well { background: var(--surface-well); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+      .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .kbd { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--kbd-bg); border: 1px solid var(--kbd-border); color: var(--kbd-fg); }
+      .btn-p { height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 13px; cursor: pointer; }
+      .btn-s { height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-weight: 500; font-size: 13px; cursor: pointer; }
+      .blur { filter: blur(7px); transition: filter 170ms ease; cursor: default; }
+      .blur:hover { filter: blur(0); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <div>
+          <h1 style="font-size: 28px;">Aether Nexus</h1>
+          <p class="muted" style="margin: 6px 0 0;">Astronomical Instrument design tokens across 6 WCAG AA-verified themes.</p>
+        </div>
+        <div class="themes" id="theme-switcher" role="group" aria-label="Switch theme"></div>
+      </header>
+
+      <section>
+        <h2 style="font-size: 18px; margin-bottom: 12px;">Ecosystem Identity</h2>
+        <div class="row">
+          <span class="chip" style="color: var(--app-codex); background: var(--app-codex-soft); border-color: color-mix(in srgb, var(--app-codex) 30%, transparent);"><span class="dot" style="background: var(--app-codex)"></span>Codex</span>
+          <span class="chip" style="color: var(--app-archive); background: var(--app-archive-soft); border-color: color-mix(in srgb, var(--app-archive) 30%, transparent);"><span class="dot" style="background: var(--app-archive)"></span>Archive</span>
+          <span class="chip" style="color: var(--app-chronicle); background: var(--app-chronicle-soft); border-color: color-mix(in srgb, var(--app-chronicle) 30%, transparent);"><span class="dot" style="background: var(--app-chronicle)"></span>Chronicle</span>
+          <span class="chip" style="color: var(--app-tracker); background: var(--app-tracker-soft); border-color: color-mix(in srgb, var(--app-tracker) 30%, transparent);"><span class="dot" style="background: var(--app-tracker)"></span>Tracker</span>
+          <span class="chip" style="color: var(--app-satellite); background: var(--app-satellite-soft); border-color: color-mix(in srgb, var(--app-satellite) 30%, transparent);"><span class="dot" style="background: var(--app-satellite)"></span>Satellites</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="muted">Surface tier</div>
+          <div class="mono" style="font-size: 26px; font-weight: 600; margin: 8px 0;">62 / 80</div>
+          <div class="muted">Current pity progress</div>
+        </div>
+        <div class="elevated">
+          <div class="muted">Elevated tier</div>
+          <div class="mono" style="font-size: 26px; font-weight: 600; color: var(--gold); margin: 8px 0;">Guaranteed</div>
+          <div class="muted">Next featured 6-star</div>
+        </div>
+        <div class="card">
+          <div class="muted">Privacy blur (hover to peek)</div>
+          <div class="well mono blur" style="font-size: 20px; font-weight: 600; margin: 8px 0;">1,482 pulls</div>
+          <div class="muted">Protected metric</div>
+        </div>
+      </section>
+
+      <section class="card row" style="justify-content: space-between;">
+        <div class="row">
+          <button class="btn-p" type="button">Launch deck</button>
+          <button class="btn-s" type="button">Refresh checks</button>
+          <span class="kbd">Ctrl K</span>
+        </div>
+        <span class="muted mono" id="active-label">data-theme="obsidian"</span>
+      </section>
+    </main>
+    <script>
+      const themes = [
+        { id: "obsidian", name: "Obsidian", dot: "#38bdf8" },
+        { id: "midnight-galaxy", name: "Midnight Galaxy", dot: "#a892e3" },
+        { id: "arctic-frost", name: "Arctic Frost", dot: "#2f5d96" },
+        { id: "ocean-depths", name: "Ocean Depths", dot: "#4bc1c1" },
+        { id: "golden-hour", name: "Golden Hour", dot: "#f2b22e" },
+        { id: "modern-minimalist", name: "Modern Minimalist", dot: "#2d3b47" }
+      ];
+      const host = document.getElementById("theme-switcher");
+      const label = document.getElementById("active-label");
+      function render(active) {
+        host.innerHTML = "";
+        themes.forEach((t) => {
+          const btn = document.createElement("button");
+          btn.className = "theme-btn";
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(t.id === active));
+          btn.innerHTML = `<span class="dot" style="background:${t.dot}"></span>${t.name}`;
+          btn.onclick = () => {
+            document.documentElement.setAttribute("data-theme", t.id);
+            label.textContent = `data-theme="${t.id}"`;
+            render(t.id);
+          };
+          host.appendChild(btn);
+        });
+      }
+      render("obsidian");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,459 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./themes.css";
+
+/* ==========================================================================
+   Base Layer — Astronomical Instrument / Precision Observatory Deck
+   ========================================================================== */
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: var(--nx-leading-normal);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--nx-text-base);
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* Restrained atmospheric observatory backdrop: subtle zenith wash + faint coordinate grid */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 68% 48% at 50% -10%, var(--backdrop-glow-primary), transparent 72%),
+      radial-gradient(ellipse 46% 36% at 88% 8%, var(--backdrop-glow-secondary), transparent 70%),
+      linear-gradient(to right, var(--backdrop-grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--backdrop-grid-color) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.16) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.16) 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: var(--nx-tracking-tight);
+    color: var(--text);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  /* Accessible keyboard focus indicator across all interactive elements */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Subtle themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: var(--nx-radius-pill);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* ==========================================================================
+   Component & Semantic Helper Layer
+   ========================================================================== */
+@layer components {
+  /* Architectural surface hierarchy (hairline borders replace cookie-cutter shadows) */
+  .nexus-surface {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--surface-specular);
+  }
+
+  .nexus-surface-elevated {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--card-radius);
+    box-shadow: var(--surface-specular);
+  }
+
+  .nexus-surface-well {
+    background-color: var(--surface-well);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--nx-radius-md);
+  }
+
+  .nexus-surface-interactive {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--surface-specular);
+    transition:
+      background-color var(--nx-motion-base) var(--nx-ease-out),
+      border-color var(--nx-motion-base) var(--nx-ease-out);
+  }
+
+  .nexus-surface-interactive:hover {
+    background-color: color-mix(in srgb, var(--surface-elevated) 78%, var(--surface));
+    border-color: var(--border-strong);
+  }
+
+  /* Hairline rule & border helpers */
+  .nexus-hairline {
+    border: 1px solid var(--border);
+  }
+
+  .nexus-hairline-b {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nexus-hairline-t {
+    border-top: 1px solid var(--border);
+  }
+
+  .nexus-hairline-r {
+    border-right: 1px solid var(--border);
+  }
+
+  /* Floating overlay surface (popovers, command palette, modals, drawers) */
+  .nexus-popover {
+    background-color: var(--overlay-bg);
+    border: 1px solid var(--overlay-border);
+    border-radius: var(--overlay-radius);
+    box-shadow: var(--shadow-popover);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .nexus-modal {
+    background-color: var(--overlay-bg);
+    border: 1px solid var(--overlay-border);
+    border-radius: var(--overlay-radius);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  /* Pill / chip */
+  .nexus-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--pill-height);
+    padding: 0 var(--pill-padding-x);
+    border-radius: var(--pill-radius);
+    border: 1px solid var(--border);
+    background-color: var(--surface-well);
+    color: var(--text-secondary);
+    font-size: var(--pill-font-size);
+    font-weight: var(--nx-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Explicit focus helper for custom focusable wrappers */
+  .nexus-focus:focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Keyboard shortcut keycap (e.g. Ctrl K) */
+  .nexus-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: var(--kbd-radius);
+    border: 1px solid var(--kbd-border);
+    background-color: var(--kbd-bg);
+    color: var(--kbd-fg);
+    font-family: var(--font-mono);
+    font-size: var(--nx-text-2xs);
+    font-weight: var(--nx-weight-medium);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Precision instrument buttons */
+  .nexus-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nx-space-2);
+    min-height: var(--btn-height);
+    padding: 0 var(--nx-space-4);
+    border-radius: var(--btn-radius);
+    border: 1px solid transparent;
+    background-color: var(--accent);
+    color: var(--accent-fg);
+    font-size: var(--nx-text-sm);
+    font-weight: var(--nx-weight-semibold);
+    transition:
+      background-color var(--nx-motion-fast) var(--nx-ease-out),
+      opacity var(--nx-motion-fast) var(--nx-ease-out);
+  }
+
+  .nexus-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .nexus-btn-primary:disabled {
+    opacity: 0.5;
+  }
+
+  .nexus-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nx-space-2);
+    min-height: var(--btn-height);
+    padding: 0 var(--nx-space-4);
+    border-radius: var(--btn-radius);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: var(--nx-text-sm);
+    font-weight: var(--nx-weight-medium);
+    transition:
+      background-color var(--nx-motion-fast) var(--nx-ease-out),
+      border-color var(--nx-motion-fast) var(--nx-ease-out);
+  }
+
+  .nexus-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+  }
+
+  .nexus-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nx-space-2);
+    min-height: var(--btn-height);
+    padding: 0 var(--nx-space-3);
+    border-radius: var(--btn-radius);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-size: var(--nx-text-sm);
+    font-weight: var(--nx-weight-medium);
+    transition:
+      background-color var(--nx-motion-fast) var(--nx-ease-out),
+      color var(--nx-motion-fast) var(--nx-ease-out);
+  }
+
+  .nexus-btn-ghost:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    color: var(--text);
+  }
+
+  /* Form inputs */
+  .nexus-input {
+    width: 100%;
+    min-height: var(--input-height);
+    padding: 0 var(--nx-space-3);
+    border-radius: var(--input-radius);
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--text);
+    font-size: var(--nx-text-base);
+    transition:
+      border-color var(--nx-motion-fast) var(--nx-ease-out),
+      box-shadow var(--nx-motion-fast) var(--nx-ease-out);
+  }
+
+  .nexus-input::placeholder {
+    color: var(--muted);
+  }
+
+  .nexus-input:focus-visible {
+    outline: none;
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  /* Opt-in coordinate grid surface (for AuthGate or Constellation stage) */
+  .nexus-backdrop-grid {
+    background-image:
+      linear-gradient(to right, var(--backdrop-grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--backdrop-grid-color) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* Tabular numerals for telemetry, pity counts, playtime, latencies */
+  .nexus-tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Minimum 44px touch target helper on mobile/touch viewports */
+  .nexus-touch-target {
+    min-height: var(--touch-target-min);
+    min-width: var(--touch-target-min);
+  }
+
+  /* Privacy blur — obscures sensitive counts/pulls/emails when active */
+  .aether-privacy-blur,
+  .aether-privacy-active [data-privacy="blur"] {
+    filter: blur(var(--privacy-blur-radius));
+    user-select: none;
+    transition: filter var(--nx-motion-base) var(--nx-ease-out);
+  }
+
+  .aether-privacy-blur:hover,
+  .aether-privacy-blur:focus-within,
+  .aether-privacy-active [data-privacy="blur"]:hover,
+  .aether-privacy-active [data-privacy="blur"]:focus-within {
+    filter: blur(0px);
+  }
+
+  /* Loading skeleton */
+  .nexus-skeleton {
+    border-radius: var(--nx-radius-md);
+    background: linear-gradient(
+      90deg,
+      var(--surface-well) 25%,
+      color-mix(in srgb, var(--surface-elevated) 85%, var(--border-strong)) 50%,
+      var(--surface-well) 75%
+    );
+    background-size: 200% 100%;
+    animation: nexus-shimmer 1.6s ease-in-out infinite;
+  }
+
+  /* Accessible skip link */
+  .nexus-skip-link {
+    position: fixed;
+    top: -100px;
+    left: var(--nx-space-4);
+    z-index: calc(var(--z-toast) + 10);
+    padding: var(--nx-space-2) var(--nx-space-4);
+    border-radius: var(--nx-radius-md);
+    background-color: var(--accent);
+    color: var(--accent-fg);
+    font-weight: var(--nx-weight-semibold);
+    font-size: var(--nx-text-sm);
+    text-decoration: none;
+    transition: top var(--nx-motion-fast) var(--nx-ease-out);
+  }
+
+  .nexus-skip-link:focus {
+    top: var(--nx-space-4);
+  }
+}
+
+/* ==========================================================================
+   Motion Keyframes & Reduced Motion Safeguards
+   ========================================================================== */
+@keyframes nexus-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes nexus-orbit-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexus-animate-in {
+  animation: nexus-fade-in var(--nx-motion-slow) var(--nx-ease-out) both;
+}
+
+.nexus-animate-pulse-subtle {
+  animation: nexus-orbit-pulse 3.2s var(--nx-ease-in-out) infinite;
+}
+
+@media (max-width: 767px) {
+  .nexus-input {
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .nexus-skeleton {
+    animation: none;
+    background: var(--surface-well);
+  }
+}

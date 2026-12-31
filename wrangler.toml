@@ -1,0 +1,49 @@
+name = "aether-nexus"
+main = "worker/index.ts"
+compatibility_date = "2026-07-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/v1/*"]
+
+[vars]
+ENVIRONMENT = "development"
+AETHER_CODEX_URL = "https://aether-codex.nadeempubgmobile2-0.workers.dev"
+AETHER_ARCHIVE_URL = ""
+AETHER_CHRONICLE_URL = ""
+AETHER_TRACKER_URL = "http://aethertracker.com"
+# Set OWNER_EMAIL in production vars/secrets to strictly gate TRACKER_DB pulls to the owner account.
+# When empty, development mode allows authenticated local access; production fails closed (restricted: true).
+OWNER_EMAIL = ""
+
+# Dedicated Aether Nexus D1 database (stores user_preferences, pinned_items, custom_links, game_links)
+# Replace database_id after running: wrangler d1 create aether_nexus_db
+[[d1_databases]]
+binding = "NEXUS_DB"
+database_name = "aether_nexus_db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Shared Aether Account D1 database (Aether Codex users & refresh_tokens; Codex data tables are READ-ONLY)
+[[d1_databases]]
+binding = "AUTH_DB"
+database_name = "aether_codex_db"
+database_id = "707efb23-2b15-4c56-95e3-3aaed94abb93"
+
+# Optional READ-ONLY external ecosystem bindings (never written to by Aether Nexus)
+[[d1_databases]]
+binding = "ARCHIVE_DB"
+database_name = "aether_archive_db"
+database_id = "a00889d1-43a7-4143-8897-ceaf3f254ac5"
+
+[[d1_databases]]
+binding = "CHRONICLE_DB"
+database_name = "aether_chronicle_db"
+database_id = "fe721611-a530-4037-8f9b-a2d544014e1c"
+
+[[d1_databases]]
+binding = "TRACKER_DB"
+database_name = "aether_tracker_db"
+database_id = "0e36c1cd-e915-4efb-988a-cc8092605466"

@@ -1,0 +1,382 @@
+/* ==========================================================================
+   Aether Nexus — Switchable Themes (6 WCAG AA Verified Palettes)
+   Every foreground/muted/accent/status/app-identity token is verified >= 4.5:1
+   against bg, surface, surface-elevated, and surface-well.
+   Theme IDs:
+     1. obsidian           (Default Dark — Observatory Slate)
+     2. midnight-galaxy    (Dark — Deep Indigo Cosmos, theme-factory)
+     3. arctic-frost       (Light — Crisp Alabaster & Steel Blue, theme-factory)
+     4. ocean-depths       (Dark — Deep Maritime Teal, theme-factory)
+     5. golden-hour        (Dark — Warm Graphite & Amber-Bronze, theme-factory)
+     6. modern-minimalist  (Light — Monochrome Architectural Paper, theme-factory)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Obsidian (Default Dark — Astronomical Observatory Slate)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="obsidian"] {
+  color-scheme: dark;
+
+  --bg: #0b1017;
+  --sidebar: #0e141e;
+  --surface: #111824;
+  --surface-elevated: #17202f;
+  --surface-well: #0d141e;
+  --surface-hover: rgba(148, 163, 184, 0.08);
+  --surface-active: rgba(56, 189, 248, 0.14);
+
+  --text: #edf2f7;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --text-inverse: #07131e;
+
+  --border: rgba(148, 163, 184, 0.14);
+  --border-subtle: rgba(148, 163, 184, 0.08);
+  --border-strong: rgba(148, 163, 184, 0.25);
+
+  --accent: #38bdf8;
+  --accent-hover: #5bcafb;
+  --accent-fg: #07131e;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.34);
+  --secondary: #60a5fa;
+  --gold: #f5b942;
+  --gold-soft: rgba(245, 185, 66, 0.14);
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.14);
+
+  /* Ecosystem app identity tokens */
+  --app-codex: #60a5fa;
+  --app-archive: #34d399;
+  --app-chronicle: #a78bfa;
+  --app-tracker: #fbbf24;
+  --app-satellite: #38bdf8;
+
+  /* Rings, scrim, elevation (overlays only) */
+  --ring: #38bdf8;
+  --scrim: rgba(4, 8, 14, 0.72);
+  --shadow-overlay: 0 22px 54px -16px rgba(2, 6, 12, 0.78), 0 0 0 1px rgba(148, 163, 184, 0.12);
+  --shadow-popover: 0 14px 36px -12px rgba(2, 6, 12, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --surface-specular: inset 0 1px 0 rgba(237, 242, 247, 0.05);
+
+  /* Restrained observatory backdrop */
+  --backdrop-glow-primary: rgba(56, 189, 248, 0.075);
+  --backdrop-glow-secondary: rgba(245, 185, 66, 0.035);
+  --backdrop-grid-color: rgba(148, 163, 184, 0.045);
+}
+
+/* --------------------------------------------------------------------------
+   2. Midnight Galaxy (Dark — theme-factory cosmic indigo-slate)
+   Derived from #2b1e3e / #4a4e8f / #a490c2 / #e6e6fa
+   -------------------------------------------------------------------------- */
+[data-theme="midnight-galaxy"] {
+  color-scheme: dark;
+
+  --bg: #0f0c1a;
+  --sidebar: #130f21;
+  --surface: #171327;
+  --surface-elevated: #211b36;
+  --surface-well: #120e20;
+  --surface-hover: rgba(167, 155, 196, 0.09);
+  --surface-active: rgba(168, 146, 227, 0.16);
+
+  --text: #eeebf8;
+  --text-secondary: #d1c9e6;
+  --muted: #a79bc4;
+  --text-inverse: #120c24;
+
+  --border: rgba(167, 155, 196, 0.16);
+  --border-subtle: rgba(167, 155, 196, 0.09);
+  --border-strong: rgba(167, 155, 196, 0.28);
+
+  --accent: #a892e3;
+  --accent-hover: #bca9ee;
+  --accent-fg: #120c24;
+  --accent-soft: rgba(168, 146, 227, 0.15);
+  --accent-border: rgba(168, 146, 227, 0.36);
+  --secondary: #8ca6f2;
+  --gold: #ecc468;
+  --gold-soft: rgba(236, 196, 104, 0.14);
+
+  --success: #4dd4a8;
+  --success-soft: rgba(77, 212, 168, 0.14);
+  --warning: #ecc468;
+  --warning-soft: rgba(236, 196, 104, 0.14);
+  --danger: #f27f8c;
+  --danger-soft: rgba(242, 127, 140, 0.14);
+  --info: #8ca6f2;
+  --info-soft: rgba(140, 166, 242, 0.14);
+
+  --app-codex: #8ca6f2;
+  --app-archive: #4dd4a8;
+  --app-chronicle: #bfa6f2;
+  --app-tracker: #ecc468;
+  --app-satellite: #7ec8e3;
+
+  --ring: #a892e3;
+  --scrim: rgba(7, 5, 14, 0.76);
+  --shadow-overlay: 0 22px 54px -16px rgba(4, 2, 10, 0.84), 0 0 0 1px rgba(167, 155, 196, 0.14);
+  --shadow-popover: 0 14px 36px -12px rgba(4, 2, 10, 0.76), 0 0 0 1px rgba(167, 155, 196, 0.16);
+  --surface-specular: inset 0 1px 0 rgba(238, 235, 248, 0.055);
+
+  --backdrop-glow-primary: rgba(114, 96, 190, 0.11);
+  --backdrop-glow-secondary: rgba(140, 166, 242, 0.055);
+  --backdrop-grid-color: rgba(167, 155, 196, 0.048);
+}
+
+/* --------------------------------------------------------------------------
+   3. Arctic Frost (Light — theme-factory crisp alabaster & steel blue)
+   Derived from #fafafa / #d4e4f7 / #4a6fa5 / #c0c0c0
+   -------------------------------------------------------------------------- */
+[data-theme="arctic-frost"] {
+  color-scheme: light;
+
+  --bg: #f4f7fb;
+  --sidebar: #eef3f9;
+  --surface: #ffffff;
+  --surface-elevated: #fbfdff;
+  --surface-well: #e9f0f8;
+  --surface-hover: rgba(17, 28, 45, 0.045);
+  --surface-active: rgba(47, 93, 150, 0.11);
+
+  --text: #111c2d;
+  --text-secondary: #2c3e55;
+  --muted: #4e6078;
+  --text-inverse: #ffffff;
+
+  --border: rgba(17, 28, 45, 0.11);
+  --border-subtle: rgba(17, 28, 45, 0.065);
+  --border-strong: rgba(17, 28, 45, 0.22);
+
+  --accent: #2f5d96;
+  --accent-hover: #254b7a;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(47, 93, 150, 0.11);
+  --accent-border: rgba(47, 93, 150, 0.32);
+  --secondary: #0b688a;
+  --gold: #8f5d00;
+  --gold-soft: rgba(180, 123, 9, 0.12);
+
+  --success: #0f7655;
+  --success-soft: rgba(15, 118, 85, 0.1);
+  --warning: #9a5b00;
+  --warning-soft: rgba(154, 91, 0, 0.1);
+  --danger: #b82937;
+  --danger-soft: rgba(184, 41, 55, 0.1);
+  --info: #255ea3;
+  --info-soft: rgba(37, 94, 163, 0.1);
+
+  --app-codex: #255ea3;
+  --app-archive: #0f7655;
+  --app-chronicle: #6236b0;
+  --app-tracker: #9a5b00;
+  --app-satellite: #0b688a;
+
+  --ring: #2f5d96;
+  --scrim: rgba(17, 28, 45, 0.38);
+  --shadow-overlay: 0 24px 52px -18px rgba(17, 28, 45, 0.26), 0 0 0 1px rgba(17, 28, 45, 0.09);
+  --shadow-popover: 0 12px 30px -10px rgba(17, 28, 45, 0.18), 0 0 0 1px rgba(17, 28, 45, 0.1);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --backdrop-glow-primary: rgba(147, 197, 238, 0.24);
+  --backdrop-glow-secondary: rgba(212, 228, 247, 0.4);
+  --backdrop-grid-color: rgba(47, 93, 150, 0.055);
+}
+
+/* --------------------------------------------------------------------------
+   4. Ocean Depths (Dark — theme-factory deep maritime navy & teal)
+   Derived from #1a2332 / #2d8b8b / #a8dadc / #f1faee
+   -------------------------------------------------------------------------- */
+[data-theme="ocean-depths"] {
+  color-scheme: dark;
+
+  --bg: #0d1621;
+  --sidebar: #101b28;
+  --surface: #14202e;
+  --surface-elevated: #1b2b3d;
+  --surface-well: #101a26;
+  --surface-hover: rgba(140, 176, 181, 0.09);
+  --surface-active: rgba(75, 193, 193, 0.15);
+
+  --text: #ebf5f0;
+  --text-secondary: #c4dce0;
+  --muted: #8cb0b5;
+  --text-inverse: #071b1e;
+
+  --border: rgba(168, 218, 220, 0.14);
+  --border-subtle: rgba(168, 218, 220, 0.08);
+  --border-strong: rgba(168, 218, 220, 0.26);
+
+  --accent: #4bc1c1;
+  --accent-hover: #6ad0d0;
+  --accent-fg: #071b1e;
+  --accent-soft: rgba(75, 193, 193, 0.14);
+  --accent-border: rgba(75, 193, 193, 0.36);
+  --secondary: #a8dadc;
+  --gold: #e9c162;
+  --gold-soft: rgba(233, 193, 98, 0.14);
+
+  --success: #4ed19d;
+  --success-soft: rgba(78, 209, 157, 0.14);
+  --warning: #e9c162;
+  --warning-soft: rgba(233, 193, 98, 0.14);
+  --danger: #f2807a;
+  --danger-soft: rgba(242, 128, 122, 0.14);
+  --info: #74bce6;
+  --info-soft: rgba(116, 188, 230, 0.14);
+
+  --app-codex: #74bce6;
+  --app-archive: #4ed19d;
+  --app-chronicle: #a8a5f0;
+  --app-tracker: #e9c162;
+  --app-satellite: #4bc1c1;
+
+  --ring: #4bc1c1;
+  --scrim: rgba(4, 10, 16, 0.74);
+  --shadow-overlay: 0 22px 54px -16px rgba(2, 8, 14, 0.82), 0 0 0 1px rgba(168, 218, 220, 0.13);
+  --shadow-popover: 0 14px 36px -12px rgba(2, 8, 14, 0.74), 0 0 0 1px rgba(168, 218, 220, 0.15);
+  --surface-specular: inset 0 1px 0 rgba(235, 245, 240, 0.05);
+
+  --backdrop-glow-primary: rgba(45, 139, 139, 0.12);
+  --backdrop-glow-secondary: rgba(168, 218, 220, 0.045);
+  --backdrop-grid-color: rgba(168, 218, 220, 0.042);
+}
+
+/* --------------------------------------------------------------------------
+   5. Golden Hour (Dark — theme-factory warm graphite & amber-bronze)
+   Derived from #4a403a / #f4a900 / #c1666b / #d4b896
+   -------------------------------------------------------------------------- */
+[data-theme="golden-hour"] {
+  color-scheme: dark;
+
+  --bg: #15110e;
+  --sidebar: #1a1512;
+  --surface: #1f1916;
+  --surface-elevated: #29221d;
+  --surface-well: #191411;
+  --surface-hover: rgba(212, 184, 150, 0.085);
+  --surface-active: rgba(242, 178, 46, 0.15);
+
+  --text: #f4ece2;
+  --text-secondary: #d9cbbd;
+  --muted: #b5a18f;
+  --text-inverse: #1d1404;
+
+  --border: rgba(212, 184, 150, 0.15);
+  --border-subtle: rgba(212, 184, 150, 0.085);
+  --border-strong: rgba(212, 184, 150, 0.27);
+
+  --accent: #f2b22e;
+  --accent-hover: #f7c354;
+  --accent-fg: #1d1404;
+  --accent-soft: rgba(242, 178, 46, 0.14);
+  --accent-border: rgba(242, 178, 46, 0.36);
+  --secondary: #ec8286;
+  --gold: #f5c556;
+  --gold-soft: rgba(245, 197, 86, 0.15);
+
+  --success: #66c98f;
+  --success-soft: rgba(102, 201, 143, 0.14);
+  --warning: #f2b22e;
+  --warning-soft: rgba(242, 178, 46, 0.14);
+  --danger: #ec8286;
+  --danger-soft: rgba(236, 130, 134, 0.14);
+  --info: #89b7e8;
+  --info-soft: rgba(137, 183, 232, 0.14);
+
+  --app-codex: #89b7e8;
+  --app-archive: #66c98f;
+  --app-chronicle: #c6a3e8;
+  --app-tracker: #f2b22e;
+  --app-satellite: #68c1d4;
+
+  --ring: #f2b22e;
+  --scrim: rgba(10, 7, 5, 0.76);
+  --shadow-overlay: 0 22px 54px -16px rgba(6, 4, 2, 0.84), 0 0 0 1px rgba(212, 184, 150, 0.14);
+  --shadow-popover: 0 14px 36px -12px rgba(6, 4, 2, 0.76), 0 0 0 1px rgba(212, 184, 150, 0.16);
+  --surface-specular: inset 0 1px 0 rgba(244, 236, 226, 0.05);
+
+  --backdrop-glow-primary: rgba(242, 178, 46, 0.075);
+  --backdrop-glow-secondary: rgba(193, 102, 107, 0.055);
+  --backdrop-grid-color: rgba(212, 184, 150, 0.042);
+}
+
+/* --------------------------------------------------------------------------
+   6. Modern Minimalist (Light — theme-factory monochrome architectural paper)
+   Derived from #ffffff / #d3d3d3 / #708090 / #36454f
+   -------------------------------------------------------------------------- */
+[data-theme="modern-minimalist"] {
+  color-scheme: light;
+
+  --bg: #f6f7f8;
+  --sidebar: #eff1f3;
+  --surface: #ffffff;
+  --surface-elevated: #fcfcfd;
+  --surface-well: #eceff2;
+  --surface-hover: rgba(25, 32, 38, 0.045);
+  --surface-active: rgba(45, 59, 71, 0.09);
+
+  --text: #192026;
+  --text-secondary: #33404c;
+  --muted: #52616f;
+  --text-inverse: #ffffff;
+
+  --border: rgba(25, 32, 38, 0.12);
+  --border-subtle: rgba(25, 32, 38, 0.07);
+  --border-strong: rgba(25, 32, 38, 0.24);
+
+  --accent: #2d3b47;
+  --accent-hover: #1f2a33;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(45, 59, 71, 0.09);
+  --accent-border: rgba(45, 59, 71, 0.28);
+  --secondary: #52616f;
+  --gold: #8a5a04;
+  --gold-soft: rgba(138, 90, 4, 0.11);
+
+  --success: #116e4e;
+  --success-soft: rgba(17, 110, 78, 0.1);
+  --warning: #8f5500;
+  --warning-soft: rgba(143, 85, 0, 0.1);
+  --danger: #ad2831;
+  --danger-soft: rgba(173, 40, 49, 0.1);
+  --info: #27558c;
+  --info-soft: rgba(39, 85, 140, 0.1);
+
+  --app-codex: #27558c;
+  --app-archive: #116e4e;
+  --app-chronicle: #5d3ba0;
+  --app-tracker: #8f5500;
+  --app-satellite: #176378;
+
+  --ring: #2d3b47;
+  --scrim: rgba(25, 32, 38, 0.36);
+  --shadow-overlay: 0 24px 52px -18px rgba(25, 32, 38, 0.24), 0 0 0 1px rgba(25, 32, 38, 0.1);
+  --shadow-popover: 0 12px 30px -10px rgba(25, 32, 38, 0.16), 0 0 0 1px rgba(25, 32, 38, 0.11);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --backdrop-glow-primary: rgba(112, 128, 144, 0.08);
+  --backdrop-glow-secondary: rgba(211, 211, 211, 0.25);
+  --backdrop-grid-color: rgba(45, 59, 71, 0.045);
+}
+
+/* Smooth theme transition helper (toggled transiently by ThemeContext) */
+[data-theme-transitioning],
+[data-theme-transitioning] *,
+[data-theme-transitioning] *::before,
+[data-theme-transitioning] *::after {
+  transition:
+    background-color var(--nx-motion-slow) var(--nx-ease-out),
+    border-color var(--nx-motion-slow) var(--nx-ease-out),
+    color var(--nx-motion-base) var(--nx-ease-out),
+    fill var(--nx-motion-base) var(--nx-ease-out),
+    stroke var(--nx-motion-base) var(--nx-ease-out) !important;
+}

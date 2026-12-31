@@ -19,11 +19,10 @@ AETHER_TRACKER_URL = "http://aethertracker.com"
 OWNER_EMAIL = ""
 
 # Dedicated Aether Nexus D1 database (stores user_preferences, pinned_items, custom_links, game_links)
-# Replace database_id after running: wrangler d1 create aether_nexus_db
 [[d1_databases]]
 binding = "NEXUS_DB"
 database_name = "aether_nexus_db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "4966fbac-aae7-4ef9-b710-79c47b311c5c"
 migrations_dir = "migrations"
 
 # Shared Aether Account D1 database (Aether Codex users & refresh_tokens; Codex data tables are READ-ONLY)
